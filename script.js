@@ -118,14 +118,14 @@
     });
   }
 
-  /* ---------- 7. Moments gallery — hardcoded file list ---------- */
+ /* ---------- 7. Moments gallery — separate sections ---------- */
   (function initMoments() {
-    const grid = document.getElementById("momentsGrid");
-    const tabs = document.querySelectorAll(".moment-tabs .tab");
-    if (!grid || !tabs.length) return;
+    const container = document.getElementById("momentsSections");
+    if (!container) return;
 
-    const DATA = {
-      rajshahi: {
+    const SECTIONS = [
+      {
+        title: "Rajshahi Chronicles",
         base: "assets/images/moments/rajshahi_photos/",
         files: [
           "rajshahi1.jpg",
@@ -136,7 +136,23 @@
           "rajshahi6.jpg",
         ],
       },
-      visits: {
+      {
+        title: "Natore Tour",
+        base: "assets/images/moments/natore_tour/",
+        files: [
+          "natore1.jpeg",
+          "natore2.jpeg",
+          "natore3.jpeg",
+          "natore4.jpeg",
+          "natore5.jpeg",
+          "natore6.jpeg",
+          "natore7.jpeg",
+          "natore8.jpeg",
+          "natore9.jpeg",
+        ],
+      },
+      {
+        title: "Memorable Visits",
         base: "assets/images/moments/photos/visits/",
         files: [
           "5thaug24.jpeg",
@@ -151,20 +167,27 @@
           "tsc.jpeg",
         ],
       },
-      hostel: {
-        base: "assets/images/moments/photos/hostel_related/",
+      {
+        title: "RUET Campus Days",
+        base: "assets/images/moments/university_photos/",
+        files: ["ruet1.jpg", "ruet2.jpg", "ruet3.jpg", "ruet4.jpg"],
+      },
+      {
+        title: "Notre Dame College",
+        base: "assets/images/moments/college/",
         files: [
-          "hostel1.jpeg",
-          "hostel2.jpeg",
-          "hostel3.jpeg",
-          "hostel4.jpeg",
-          "hostel5.jpeg",
-          "hostel6.jpeg",
-          "hostel7.jpeg",
-          "hostel8.jpeg",
+          "ndc1.jpg",
+          "ndc2.jpg",
+          "ndc3.jpg",
+          "ndc4.jpg",
+          "ndc5.jpg",
+          "ndc6.jpg",
+          "ndc7.JPG",
+          "ndc8.jpg",
         ],
       },
-      college: {
+      {
+        title: "College Friends & Memories",
         base: "assets/images/moments/photos/college_related/",
         files: [
           "clgfr1.jpeg",
@@ -179,7 +202,22 @@
           "clgfr10.jpeg",
         ],
       },
-      self: {
+      {
+        title: "Hostel Life",
+        base: "assets/images/moments/photos/hostel_related/",
+        files: [
+          "hostel1.jpeg",
+          "hostel2.jpeg",
+          "hostel3.jpeg",
+          "hostel4.jpeg",
+          "hostel5.jpeg",
+          "hostel6.jpeg",
+          "hostel7.jpeg",
+          "hostel8.jpeg",
+        ],
+      },
+      {
+        title: "Snapshots of Me",
         base: "assets/images/moments/photos/self/",
         files: [
           "me1.jpeg",
@@ -195,39 +233,29 @@
           "me11.jpeg",
         ],
       },
-      university: {
-        base: "assets/images/moments/university_photos/",
-        files: ["ruet1.jpg", "ruet2.jpg", "ruet3.jpg", "ruet4.jpg"],
-      },
-      ndc: {
-        base: "assets/images/moments/college/",
-        files: [
-          "ndc1.jpg",
-          "ndc2.jpg",
-          "ndc3.jpg",
-          "ndc4.jpg",
-          "ndc5.jpg",
-          "ndc6.jpg",
-          "ndc7.JPG",
-          "ndc8.jpg",
-        ],
-      },
-    };
+    ];
 
-    function render(tabKey) {
-      const data = DATA[tabKey];
-      if (!data) return;
+    SECTIONS.forEach((sec) => {
+      const group = document.createElement("div");
+      group.className = "moment-group";
 
-      grid.innerHTML = "";
-      data.files.forEach((file, idx) => {
-        const src = data.base + file;
+      const heading = document.createElement("h3");
+      heading.className = "moment-group-title";
+      heading.textContent = sec.title;
+
+      const grid = document.createElement("div");
+      grid.className = "moments-grid";
+
+      sec.files.forEach((file, idx) => {
+        const src = sec.base + file;
 
         const div = document.createElement("div");
-        div.className = "moment reveal";
+        div.className = "moment pop in";
+        div.style.setProperty("--d", Math.min(idx * 45, 360) + "ms");
 
         const img = document.createElement("img");
         img.src = src;
-        img.alt = file.replace(/\.[^.]+$/, "");
+        img.alt = `${sec.title} — ${file.replace(/\.[^.]+$/, "")}`;
         img.loading = "lazy";
         img.onerror = () => {
           console.warn("[moment] missing:", src);
@@ -243,24 +271,96 @@
         div.appendChild(img);
         div.appendChild(span);
         grid.appendChild(div);
-
-        div.style.setProperty("--d", idx * 60 + "ms");
-        div.classList.add("pop");
-        requestAnimationFrame(() => div.classList.add("in"));
       });
-    }
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        render(tab.dataset.tab);
-      });
+      group.appendChild(heading);
+      group.appendChild(grid);
+      container.appendChild(group);
     });
-
-    render(tabs[0].dataset.tab);
   })();
 
+  /* ---------- F. Moments lightbox ---------- */
+  const momentsContainer = document.getElementById("momentsSections");
+  if (momentsContainer) {
+    const lb = document.createElement("div");
+    lb.className = "lb";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Photo viewer");
+    lb.innerHTML =
+      '<button class="lb-btn lb-close" aria-label="Close">✕</button>' +
+      '<button class="lb-btn lb-prev" aria-label="Previous photo">‹</button>' +
+      '<figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>' +
+      '<button class="lb-btn lb-next" aria-label="Next photo">›</button>';
+    document.body.appendChild(lb);
+
+    const img = lb.querySelector(".lb-img");
+    const cap = lb.querySelector(".lb-cap");
+    let list = [], idx = 0, isOpen = false;
+
+    function show(i) {
+      idx = (i + list.length) % list.length;
+      img.classList.remove("on");
+      img.onload = () => img.classList.add("on");
+      img.src = list[idx].src;
+      img.alt = list[idx].alt;
+      cap.textContent = `${idx + 1} / ${list.length}`;
+      if (img.complete) img.classList.add("on");
+    }
+    function openAt(i) {
+      isOpen = true;
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+      show(i);
+    }
+    function close() {
+      isOpen = false;
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    momentsContainer.addEventListener("click", (e) => {
+      const m = e.target.closest(".moment");
+      if (!m) return;
+      const currentGrid = m.closest(".moments-grid");
+      const tiles = [...currentGrid.querySelectorAll(".moment")];
+      list = tiles.map((t) => {
+        const im = t.querySelector("img");
+        return { src: im.src, alt: im.alt };
+      });
+      openAt(tiles.indexOf(m));
+    });
+
+    lb.querySelector(".lb-close").addEventListener("click", close);
+    lb.querySelector(".lb-prev").addEventListener("click", () => show(idx - 1));
+    lb.querySelector(".lb-next").addEventListener("click", () => show(idx + 1));
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb || e.target.classList.contains("lb-fig")) close();
+    });
+
+    window.addEventListener(
+      "keydown",
+      (e) => {
+        if (!isOpen) return;
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowRight") show(idx + 1);
+        else if (e.key === "ArrowLeft") show(idx - 1);
+        else return;
+        e.stopPropagation();
+      },
+      true
+    );
+
+    let sx = null;
+    lb.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+    lb.addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      sx = null;
+      if (Math.abs(dx) > 50) show(dx < 0 ? idx + 1 : idx - 1);
+    });
+  }
+  
   /* ---------- 8. Music filter (All / Bangla / English / Hindi / Urdu) ---------- */
   (function initMusicFilter() {
     const filterBtns = document.querySelectorAll(".music-filter .filter-btn");
