@@ -170,7 +170,7 @@
       {
         title: "RUET Campus Days",
         base: "assets/images/moments/university_photos/",
-        files: ["ruet1.jpg", "ruet2.jpg", "ruet3.jpg", "ruet4.jpg"],
+        files: ["ruet1.jpeg", "ruet2.jpeg", "ruet3.jpeg", "ruet4.jpeg","ruet5.jpeg","ruet6.jpeg"],
       },
       {
         title: "Notre Dame College",
