@@ -782,4 +782,94 @@
   );
   vids.forEach((v) => vio.observe(v));
 })();
+
+/* ---------- H. Zig-zag journey connectors ---------- */
+  (function initJourneyConnectors() {
+    const wrap = document.getElementById("journeyPathWrap");
+    const svg = document.getElementById("journeyConnectors");
+    const nodes = wrap ? [...wrap.querySelectorAll(".j-year")] : [];
+    if (!wrap || !svg || nodes.length < 2) return;
+
+    const colors = ["#8cf0d0", "#79a8ff", "#c084fc", "#fbbf24", "#f472b6"];
+
+    function draw() {
+      const wRect = wrap.getBoundingClientRect();
+      if (!wRect.width || !wRect.height) return;
+
+      svg.setAttribute("viewBox", `0 0 ${wRect.width} ${wRect.height}`);
+      svg.innerHTML = "";
+
+      const pts = nodes.map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          x: r.left - wRect.left + r.width / 2,
+          y: r.top - wRect.top + r.height / 2,
+          rad: r.width / 2 + 6,
+        };
+      });
+
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist;
+        const uy = dy / dist;
+
+        const x1 = a.x + ux * a.rad;
+        const y1 = a.y + uy * a.rad;
+        const x2 = b.x - ux * b.rad;
+        const y2 = b.y - uy * b.rad;
+
+        const gradId = `jGrad${i}`;
+        const c1 = colors[i % colors.length];
+        const c2 = colors[(i + 1) % colors.length];
+
+        const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+        const grad = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+        grad.setAttribute("id", gradId);
+        grad.setAttribute("gradientUnits", "userSpaceOnUse");
+        grad.setAttribute("x1", x1);
+        grad.setAttribute("y1", y1);
+        grad.setAttribute("x2", x2);
+        grad.setAttribute("y2", y2);
+
+        const stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+        stop1.setAttribute("offset", "0%");
+        stop1.setAttribute("stop-color", c1);
+        stop1.setAttribute("stop-opacity", "0.75");
+
+        const stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+        stop2.setAttribute("offset", "100%");
+        stop2.setAttribute("stop-color", c2);
+        stop2.setAttribute("stop-opacity", "0.75");
+
+        grad.appendChild(stop1);
+        grad.appendChild(stop2);
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x1);
+        line.setAttribute("y1", y1);
+        line.setAttribute("x2", x2);
+        line.setAttribute("y2", y2);
+        line.setAttribute("stroke", `url(#${gradId})`);
+        line.setAttribute("stroke-width", "2.2");
+        line.setAttribute("stroke-dasharray", "6 6");
+        line.setAttribute("stroke-linecap", "round");
+
+        svg.appendChild(line);
+      }
+    }
+
+    window.addEventListener("load", draw);
+    window.addEventListener("resize", draw);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(draw).observe(wrap);
+    }
+    setTimeout(draw, 120);
+  })();
+
 })();

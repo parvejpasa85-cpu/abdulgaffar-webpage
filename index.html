@@ -104,16 +104,66 @@
       <div class="section-kicker">01 / About</div>
       <h2>A little about me.</h2>
     </div>
-    <div class="about-grid">
-      <div class="glass reveal">
-        <p class="about-lead">I'm an EEE student at RUET, a photographer and a lifelong learner who likes circuits, code and collecting moments.</p>
-        <p class="about-body">This space keeps the path so far: where I studied, what I've earned, what I'm curious about, and the photos in between.</p>
-        <div class="chips">
-          <span class="chip">EEE</span><span class="chip">C</span><span class="chip">Python</span><span class="chip">Git / GitHub</span>
-          <span class="chip">Power Electronics</span><span class="chip">Digital Electronics</span><span class="chip">Embedded System</span><span class="chip">VLSI</span>
+
+    <div class="about-bento">
+      <!-- Main Story Card -->
+      <div class="about-main reveal">
+        <div class="about-top-row">
+          <span class="about-pill-badge">
+            <i class="about-dot"></i> EEE · RUET · '25 Series
+          </span>
+          <span class="about-mono-tag">profile.bio</span>
+        </div>
+
+        <p class="about-lead">
+          I'm an <span class="hl-mint">EEE student at RUET</span>, a <span class="hl-sky">photographer</span> and a <span class="hl-violet">lifelong learner</span> who likes circuits, code and collecting moments.
+        </p>
+
+        <p class="about-body">
+          This space keeps the path so far: where I studied, what I've earned, what I'm curious about, and the photos in between.
+        </p>
+
+        <div class="about-divider"></div>
+
+        <div class="about-skills-wrap">
+          <div class="about-skills-label">Core Domains &amp; Tools</div>
+          <div class="chips">
+            <span class="chip">EEE</span>
+            <span class="chip">C</span>
+            <span class="chip">Python</span>
+            <span class="chip">Git / GitHub</span>
+            <span class="chip">Power Electronics</span>
+            <span class="chip">Digital Electronics</span>
+            <span class="chip">Embedded System</span>
+            <span class="chip">VLSI</span>
+          </div>
         </div>
       </div>
 
+      <!-- Side Highlight Stack -->
+      <div class="about-side">
+        <div class="about-mini-card tone-mint reveal">
+          <div class="about-mini-ico">⚡</div>
+          <div>
+            <div class="about-mini-title">Hardware &amp; Circuits</div>
+            <p class="muted small">Exploring power, digital systems, embedded design &amp; VLSI.</p>
+          </div>
+        </div>
+
+        <div class="about-mini-card tone-sky reveal">
+          <div class="about-mini-ico">💻</div>
+          <div>
+            <div class="about-mini-title">Code &amp; Workflow</div>
+            <p class="muted small">Writing C &amp; Python with clean version control on Git/GitHub.</p>
+          </div>
+        </div>
+
+        <div class="about-mini-card tone-violet reveal">
+          <div class="about-mini-ico">📷</div>
+          <div>
+            <div class="about-mini-title">Visual Storytelling</div>
+            <p class="muted small">Capturing places, campus life, travels &amp; quiet frames.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -128,65 +178,122 @@
       <h2>A timeline, still being written.</h2>
     </div>
 
-    <div class="timeline">
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2011</div>
-        <h3>Started at Madrasah</h3>
-        <p class="muted">The beginning of my formal learning journey.</p>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2015</div>
-        <h3>Started at Nachole-2 Government Primary School</h3>
-        <p class="muted">A new chapter in school life.</p>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2017</div>
-        <h3>PSC</h3>
-        <p class="muted">Completed the Primary School Certificate stage.</p>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2018</div>
-        <h3>Started high school at Asian School</h3>
-        <p class="muted">Science · Section A.</p>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2020</div>
-        <h3>JSC postponed</h3>
-        <p class="muted">The JSC examination was postponed during the COVID-19 period.</p>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2023</div>
-        <h3>SSC completed</h3>
-        <p class="muted">Completed secondary education at Asian School.</p>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2023</div>
-        <h3>Admitted to Notre Dame College</h3>
-        <p class="muted">Started higher secondary education in Science.</p>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2025</div>
-        <h3>HSC completed &amp; university admission journey</h3>
-        <p class="muted">Completed HSC with GPA 5.00 and sat for multiple university admission tests.</p>
-      </div>
-      <div class="tl-item reveal">
-        <span class="tl-dot"></span>
-        <div class="tl-year">2026</div>
-        <h3>Admitted to RUET</h3>
-        <p class="muted">Started B.Sc. in Electrical &amp; Electronic Engineering.</p>
+    <div class="journey-path-wrap reveal" id="journeyPathWrap">
+      <!-- কানেক্টিং লাইন JS দিয়ে SVG হিসেবে আঁকা হবে -->
+      <svg class="journey-connectors" id="journeyConnectors" aria-hidden="true"></svg>
+
+      <div class="journey-nodes" id="journeyNodes">
+        <article class="j-node side-right" data-tone="mint">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2011</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">Milestone</span>
+            <h3>Started at Madrasah</h3>
+            <p class="muted">The beginning of my formal learning journey.</p>
+          </div>
+        </article>
+
+        <article class="j-node side-left" data-tone="sky">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2015</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">School</span>
+            <h3>Started at Nachole-2 Government Primary School</h3>
+            <p class="muted">A new chapter in school life.</p>
+          </div>
+        </article>
+
+        <article class="j-node side-right" data-tone="violet">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2017</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">Exam</span>
+            <h3>PSC</h3>
+            <p class="muted">Completed the Primary School Certificate stage.</p>
+          </div>
+        </article>
+
+        <article class="j-node side-left" data-tone="amber">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2018</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">High School</span>
+            <h3>Started high school at Asian School</h3>
+            <p class="muted">Science · Section A.</p>
+          </div>
+        </article>
+
+        <article class="j-node side-right" data-tone="rose">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2020</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">COVID-19</span>
+            <h3>JSC postponed</h3>
+            <p class="muted">The JSC examination was postponed during the COVID-19 period.</p>
+          </div>
+        </article>
+
+        <article class="j-node side-left" data-tone="mint">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2023</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">Secondary</span>
+            <h3>SSC completed</h3>
+            <p class="muted">Completed secondary education at Asian School.</p>
+          </div>
+        </article>
+
+        <article class="j-node side-right" data-tone="sky">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2023</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">College</span>
+            <h3>Admitted to Notre Dame College</h3>
+            <p class="muted">Started higher secondary education in Science.</p>
+          </div>
+        </article>
+
+        <article class="j-node side-left" data-tone="violet">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2025</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">Higher Secondary</span>
+            <h3>HSC completed &amp; university admission journey</h3>
+            <p class="muted">Completed HSC with GPA 5.00 and sat for multiple university admission tests.</p>
+          </div>
+        </article>
+
+        <article class="j-node side-right" data-tone="mint">
+          <div class="j-year-wrap">
+            <span class="j-year-ring"></span>
+            <div class="j-year">2026</div>
+          </div>
+          <div class="j-card">
+            <span class="j-tag">University</span>
+            <h3>Admitted to RUET</h3>
+            <p class="muted">Started B.Sc. in Electrical &amp; Electronic Engineering.</p>
+          </div>
+        </article>
       </div>
     </div>
   </div>
 </section>
-
 <!-- CREDENTIALS -->
 <section id="credentials" class="section">
   <div class="container">
